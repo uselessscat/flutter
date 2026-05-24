@@ -2,14 +2,20 @@ library phosphor_flutter;
 
 import 'package:flutter/widgets.dart';
 
-class PhosphorIconData extends IconData {
-  const PhosphorIconData(int codePoint, String style)
-      : super(
-          codePoint,
-          fontFamily: 'Phosphor$style',
-          fontPackage: 'phosphor_flutter',
-          matchTextDirection: true,
-        );
+/// Wrapper around [IconData] because [IconData] is `final` in Flutter 3.44+
+/// and can no longer be extended.
+class PhosphorIconData {
+  final int codePoint;
+  final String style;
+
+  const PhosphorIconData(this.codePoint, this.style);
+
+  IconData get iconData => IconData(
+        codePoint,
+        fontFamily: 'Phosphor$style',
+        fontPackage: 'phosphor_flutter',
+        matchTextDirection: true,
+      );
 }
 
 class PhosphorFlatIconData extends PhosphorIconData {

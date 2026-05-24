@@ -3,37 +3,35 @@ library phosphor_flutter;
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-class PhosphorIcon extends Icon {
-  const PhosphorIcon(
-    IconData icon, {
-    Key? key,
-    double? size,
-    double? fill,
-    double? weight,
-    double? grade,
-    double? opticalSize,
-    Color? color,
-    List<Shadow>? shadows,
-    String? semanticLabel,
-    TextDirection? textDirection,
-    this.duotoneSecondaryOpacity = 0.20,
-    this.duotoneSecondaryColor,
-  }) : super(
-          icon,
-          color: color,
-          fill: fill,
-          grade: grade,
-          key: key,
-          opticalSize: opticalSize,
-          semanticLabel: semanticLabel,
-          shadows: shadows,
-          size: size,
-          textDirection: textDirection,
-          weight: weight,
-        );
-
+class PhosphorIcon extends StatelessWidget {
+  final PhosphorIconData icon;
+  final double? size;
+  final double? fill;
+  final double? weight;
+  final double? grade;
+  final double? opticalSize;
+  final Color? color;
+  final List<Shadow>? shadows;
+  final String? semanticLabel;
+  final TextDirection? textDirection;
   final double duotoneSecondaryOpacity;
   final Color? duotoneSecondaryColor;
+
+  const PhosphorIcon(
+    this.icon, {
+    super.key,
+    this.size,
+    this.fill,
+    this.weight,
+    this.grade,
+    this.opticalSize,
+    this.color,
+    this.shadows,
+    this.semanticLabel,
+    this.textDirection,
+    this.duotoneSecondaryOpacity = 0.20,
+    this.duotoneSecondaryColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +43,7 @@ class PhosphorIcon extends Icon {
           Opacity(
             opacity: duotoneSecondaryOpacity,
             child: Icon(
-              duotoneIcon.secondary,
+              duotoneIcon.secondary.iconData,
               key: key,
               size: size,
               fill: fill,
@@ -58,10 +56,34 @@ class PhosphorIcon extends Icon {
               textDirection: textDirection,
             ),
           ),
-          super.build(context),
+          Icon(
+            icon.iconData,
+            key: key,
+            size: size,
+            fill: fill,
+            weight: weight,
+            grade: grade,
+            opticalSize: opticalSize,
+            color: color,
+            shadows: shadows,
+            semanticLabel: semanticLabel,
+            textDirection: textDirection,
+          ),
         ],
       );
     }
-    return super.build(context);
+    return Icon(
+      icon.iconData,
+      key: key,
+      size: size,
+      fill: fill,
+      weight: weight,
+      grade: grade,
+      opticalSize: opticalSize,
+      color: color,
+      shadows: shadows,
+      semanticLabel: semanticLabel,
+      textDirection: textDirection,
+    );
   }
 }
